@@ -2,6 +2,8 @@
 
 A fictional news publication built with **Next.js 16** (App Router, Cache Components, Partial Prefetching) for the Vercel Partner Certification — Next.js Foundations project.
 
+**Live demo:** https://vercel-daily-lovat.vercel.app
+
 ## Getting started
 
 ```bash
