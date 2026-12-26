@@ -5,15 +5,15 @@ A fictional news publication built with **Next.js 16** (App Router, Cache Compon
 ## Getting started
 
 ```bash
-cp .env.example .env.local   # then fill in VERCEL_PROTECTION_BYPASS_TOKEN
+cp .env.example .env.local   # then fill in NEWS_API_BYPASS_TOKEN
 npm install
 npm run dev
 ```
 
-| Variable                         | Description                                                             |
-| -------------------------------- | ----------------------------------------------------------------------- |
-| `VERCEL_DAILY_API_URL`           | Base URL of the Vercel Daily News API                                   |
-| `VERCEL_PROTECTION_BYPASS_TOKEN` | Deployment Protection bypass token sent as `x-vercel-protection-bypass` |
+| Variable                | Description                                                             |
+| ----------------------- | ----------------------------------------------------------------------- |
+| `NEWS_API_URL`          | Base URL of the Vercel Daily News API                                   |
+| `NEWS_API_BYPASS_TOKEN` | Deployment Protection bypass token sent as `x-vercel-protection-bypass` |
 
 ## Routes
 

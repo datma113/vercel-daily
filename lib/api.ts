@@ -11,8 +11,8 @@ import type {
   PublicationConfig,
 } from "./types";
 
-const API_URL = process.env.VERCEL_DAILY_API_URL;
-const BYPASS_TOKEN = process.env.VERCEL_PROTECTION_BYPASS_TOKEN;
+const API_URL = process.env.NEWS_API_URL;
+const BYPASS_TOKEN = process.env.NEWS_API_BYPASS_TOKEN;
 
 export const API_PATH = {
   articles: "/articles",
@@ -66,9 +66,7 @@ export async function apiFetch<T>(
   init: RequestInit & { method?: HttpMethod } = {},
 ): Promise<{ data: T; headers: Headers }> {
   if (!API_URL || !BYPASS_TOKEN) {
-    throw new Error(
-      "Missing VERCEL_DAILY_API_URL or VERCEL_PROTECTION_BYPASS_TOKEN. See .env.example.",
-    );
+    throw new Error("Missing NEWS_API_URL or NEWS_API_BYPASS_TOKEN. See .env.example.");
   }
 
   const method = init.method ?? HttpMethod.Get;
