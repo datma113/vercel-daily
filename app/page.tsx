@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { ArticleGrid } from "@/components/article/article-grid";
 import { BreakingNewsBanner, BreakingNewsSkeleton } from "@/components/home/breaking-news-banner";
 import { Hero } from "@/components/home/hero";
-import { getArticles } from "@/lib/api";
+import { getFeaturedArticles } from "@/lib/api";
 import { HOME, ROUTES, SITE_NAME } from "@/lib/constants";
 import { baseOpenGraph } from "@/lib/metadata";
 
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 
 export default async function HomePage() {
   // Cached ("use cache" inside getArticles), so this is part of the static shell.
-  const featured = await getArticles({ featured: true, limit: HOME.featuredCount });
+  const featured = await getFeaturedArticles(HOME.featuredCount);
   const [topStory] = featured;
 
   return (

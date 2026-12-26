@@ -95,3 +95,7 @@ Result: every route produces a static shell (header, hero, article headline/imag
 Root metadata (title template, description, Open Graph, Twitter) comes from the API's `/publication/config`. Each page exports its own `metadata`, and article pages use `generateMetadata` for per-article Open Graph (`type: article`, image, author, published time).
 
 Metadata merges shallowly, so a page's `openGraph` replaces the root's. Pages spread a shared `baseOpenGraph` (`lib/metadata.ts`) to keep `siteName`, `locale` and `type`. A generated `opengraph-image` provides the default social image for `/` and `/search`; article pages use their featured image.
+
+### Known trade-off: status code for unknown articles
+
+With Cache Components, the prerendered shell (and its `200` status) is sent before the page can call `notFound()` for an unknown slug. The visitor still sees the not-found UI and Next.js adds `noindex`, but the HTTP status stays `200`. The Next.js docs recommend Proxy to return a real `404`. That would mean an API call in Proxy on every article request, uncached, which Proxy isn't designed for. So the streamed not-found plus `noindex` is kept deliberately.

@@ -136,6 +136,20 @@ export async function getArticles(query: ArticleQuery = {}): Promise<ArticleSumm
   return fetchArticleList(params);
 }
 
+/**
+ * Featured articles, topped up with the latest non-featured ones when the API
+ * has fewer featured stories than requested, so the grid is always full.
+ */
+export async function getFeaturedArticles(count: number): Promise<ArticleSummary[]> {
+  const featured = await getArticles({ featured: true, limit: count });
+  if (featured.length >= count) return featured;
+
+  const featuredIds = new Set(featured.map(({ id }) => id));
+  const latest = await getArticles({ limit: count + featured.length });
+  const fillers = latest.filter(({ id }) => !featuredIds.has(id));
+  return [...featured, ...fillers].slice(0, count);
+}
+
 /** Search results depend on user input, so they get a shorter lifetime. */
 export async function searchArticles(
   search: string,

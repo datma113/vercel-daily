@@ -19,10 +19,20 @@ export function SearchForm({ categories }: { categories: Category[] }) {
   const searchParams = useSearchParams();
   const { isPending, startTransition } = useSearchTransition();
 
-  // Initial values come from the URL so refreshes and shared links restore state.
-  const [query, setQuery] = useState(() => searchParams.get(SEARCH_PARAM.query) ?? "");
+  // The URL is the source of truth, so refreshes and shared links restore state.
+  const urlQuery = searchParams.get(SEARCH_PARAM.query) ?? "";
   const category = searchParams.get(SEARCH_PARAM.category) ?? "";
+  const [query, setQuery] = useState(urlQuery);
   const debounceRef = useRef<ReturnType<typeof setTimeout>>(undefined);
+
+  // The query this form last wrote to the URL. If the URL's query differs, it
+  // was changed from outside (back/forward, a nav link), so mirror it into the
+  // input. Adjusting state during render avoids an extra effect pass.
+  const [writtenQuery, setWrittenQuery] = useState(urlQuery);
+  if (urlQuery !== writtenQuery) {
+    setWrittenQuery(urlQuery);
+    setQuery(urlQuery);
+  }
 
   useEffect(() => () => clearTimeout(debounceRef.current), []);
 
@@ -34,7 +44,10 @@ export function SearchForm({ categories }: { categories: Category[] }) {
     const search = params.toString();
     if (search === searchParams.toString()) return;
 
+    // Same transition as the navigation, so `writtenQuery` and the URL commit
+    // together and the sync check above never sees them out of step.
     startTransition(() => {
+      setWrittenQuery(next.query);
       router.replace(search ? `${pathname}?${search}` : pathname, { scroll: false });
     });
   }
